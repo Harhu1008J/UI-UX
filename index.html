@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Simple E-commerce Store</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background:white;
+    margin:0;
+    padding:0;
+}
+
+header{
+    background:#333;
+    color:white;
+    text-align:center;
+    padding:15px;
+}
+
+.container{
+    display:flex;
+    padding:20px;
+}
+
+
+.products{
+    width:70%;
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+}
+
+.product{
+    background:white;
+    padding:15px;
+    border-radius:8px;
+    text-align:center;
+    
+}
+
+.product img{
+    width:100%;
+    height:150px;
+    object-fit:cover;
+}
+
+button{
+    background:green;
+    color:white;
+    border:none;
+    padding:8px 12px;
+    margin-top:10px;
+}
+
+button:hover{
+    background:green;
+}
+
+
+.cart{
+    width:30%;
+    background:white;
+    margin-left:20px;
+    padding:15px;
+    border-radius:8px;
+}
+
+.cart-item{
+    display:flex;
+    justify-content:space-between;
+    margin-bottom:10px;
+}
+
+.remove{
+    background:red;
+}
+
+.buy-btn{
+    background:blue;
+    width:100%;
+    margin-top:10px;
+}
+
+.payment{
+    margin-top:15px;
+}
+
+.thankyou{
+    color:green;
+    font-size:18px;
+    margin-top:10px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>E-Commerce Store</h1>
+</header>
+
+<div class="container">
+
+
+<div class="products" id="productList"></div>
+
+
+<div class="cart">
+<h2>Cart</h2>
+<div id="cartItems"></div>
+
+<h3>Total: ₹<span id="total">0</span></h3>
+
+<button class="buy-btn" onclick="showPayment()">Buy Now</button>
+
+<div class="payment" id="paymentSection" style="display:none;">
+<h3>Select Payment</h3>
+
+<select id="paymentMethod">
+<option value="UPI">UPI</option>
+<option value="Card">Credit/Debit Card</option>
+<option value="COD">Cash on Delivery</option>
+</select>
+
+<button onclick="completePurchase()">Pay</button>
+
+</div>
+
+<div class="thankyou" id="thankyouMsg"></div>
+
+</div>
+
+</div>
+
+<script>
+
+
+const products = [
+{id:1,name:"Headphones",price:1200,image:"download (1).jpg"},
+{id:2,name:"Smart Watch",price:2500,image:"download.jpg"},
+{id:3,name:"Mobile Phone",price:15000,image:"pngtree-latest-model-mobile-phone-png-image_15739741.png"},
+{id:4,name:"Laptop",price:55000,image:"download (2).jpg"},
+{id:5,name:"Keyboard",price:800,image:"download (3).jpg"},
+{id:6,name:"Mouse",price:500,image:"download (4).jpg"}
+];
+
+let cart = [];
+
+
+function displayProducts(){
+
+const productList = document.getElementById("productList");
+
+products.forEach(product => {
+
+productList.innerHTML += `
+<div class="product">
+<img src="${product.image}">
+<h3>${product.name}</h3>
+<p>₹${product.price}</p>
+<button onclick="addToCart(${product.id})">Add to Cart</button>
+</div>
+`;
+
+});
+
+}
+
+
+function addToCart(id){
+
+const product = products.find(p => p.id === id);
+cart.push(product);
+displayCart();
+
+}
+
+
+function displayCart(){
+
+const cartItems = document.getElementById("cartItems");
+const total = document.getElementById("total");
+
+cartItems.innerHTML = "";
+
+let totalPrice = 0;
+
+cart.forEach((item,index)=>{
+
+totalPrice += item.price;
+
+cartItems.innerHTML += `
+<div class="cart-item">
+${item.name} - ₹${item.price}
+<button class="remove" onclick="removeItem(${index})">X</button>
+</div>
+`;
+
+});
+
+total.innerText = totalPrice;
+
+}
+
+
+function removeItem(index){
+
+cart.splice(index,1);
+displayCart();
+
+}
+
+
+function showPayment(){
+
+if(cart.length === 0){
+alert("Cart is empty!");
+return;
+}
+
+document.getElementById("paymentSection").style.display = "block";
+
+}
+
+
+function completePurchase(){
+
+const method = document.getElementById("paymentMethod").value;
+
+cart = [];
+displayCart();
+
+document.getElementById("paymentSection").style.display = "none";
+
+document.getElementById("thankyouMsg").innerText =
+"Payment Successful via " + method + "! Thank you for shopping. Visit again!";
+
+}
+
+displayProducts();
+
+</script>
+
+</body>
+</html>
